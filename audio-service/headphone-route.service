@@ -1,0 +1,12 @@
+[Unit]
+Description=Switch audio output when the headphone jack changes
+After=pipewire-pulse.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/headphone-route.sh
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
